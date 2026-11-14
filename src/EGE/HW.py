@@ -80,20 +80,99 @@ def ddbscan(pts: np.ndarray, eps):
     return col
 
 
+@app.function
+def cls(pts: np.ndarray, num):
+    ans = [0] * len(pts)
+    if num == 0:
+        for i in range(len(pts)):
+            ans[i] = int(3 * pts[i][0] + 4 < pts[i][1])
+    elif num == 1:
+        for i in range(len(pts)):
+            if (pts[i][0] - 6.5) ** 2 + (pts[i][1] - 2) ** 2 < 3:
+                ans[i] = 1
+            elif (pts[i][0] - 10) ** 2 + (pts[i][1] - 1) ** 2 < 2:
+                ans[i] = 2
+    elif num == 2:
+        for i in range(len(pts)):
+            if pts[i][0] < 24:
+                ans[i] = 1
+    elif num == 3:
+        for i in range(len(pts)):
+            if pts[i][0] < -10:
+                ans[i] = 1
+            elif pts[i][0] < 18:
+                ans[i] = 2
+    elif num == 4:
+        for i in range(len(pts)):
+            if pts[i][0] + 2 < pts[i][1]:
+                ans[i] = 1
+    else:
+        for i in range(len(pts)):
+            p1 = 5 / 4 * pts[i][0] + 3 < pts[i][1]
+            p2 = -1 * pts[i][0] + 2 < pts[i][1]
+            if p1 and p2:
+                ans[i] = 1
+            elif p2:
+                ans[i] = 2
+
+    return ans
+
+
 @app.cell
 def _():
     tables = []
 
-    eps = [1, 0.1, 2, 1, 1, 1]
+    cunt = [2, 3, 2, 3, 2, 3]
 
     for i in range(6):
         tables.append(
             pd.read_excel(
-                f"src/EGE/{i}.xls{'x' if i >= 2 else ''}", names=["X", "Y"],
-                engine='calamine'
+                f"src/EGE/data/{i}.xls{'x' if i >= 2 else ''}",
+                names=["X", "Y"],
+                engine="calamine",
             )
         )
-        tables[i]["Cluster"] = ddbscan(tables[i].to_numpy(), eps[i])
+        tables[i]["Cluster"] = cls(tables[i].to_numpy(), i)
+        if i == 2 or i == 3:
+            cnt = [-1] * cunt[i]
+            pts = tables[i].to_numpy()
+            for j in range(cunt[i]):
+                bs = -1
+                p = -1
+                for k in range(len(pts)):
+                    if pts[k][2] == j:
+                        sum = 0
+                        for l in range(len(pts)):
+                            if pts[l][2] == j:
+                                sum += abs(pts[l][0] - pts[k][0]) + abs(
+                                    pts[l][1] - pts[k][1]
+                                )
+                    if p == -1 or bs > sum:
+                        p = k
+                        bs = sum
+                cnt[j] = pts[p][0:2]
+            cnt = np.array(cnt)
+        else:
+            cnt = [-1] * cunt[i]
+            pts = tables[i].to_numpy()
+            for j in range(cunt[i]):
+                bs = -1
+                p = -1
+                for k in range(len(pts)):
+                    if pts[k][2] == j:
+                        sum = 0
+                        for l in range(len(pts)):
+                            if pts[l][2] == j:
+                                sum += (
+                                    (pts[l][0] - pts[k][0]) ** 2
+                                    + (pts[l][1] - pts[k][1]) ** 2
+                                ) ** 0.5
+                    if p == -1 or bs > sum:
+                        p = k
+                        bs = sum
+                cnt[j] = pts[p][0:2]
+            cnt = np.array(cnt)
+        print(cnt.mean(axis=0) * 1000)
         alt.Chart(tables[i]).mark_point().encode(
             alt.X(field="X", type="quantitative", sort="ascending"),
             alt.Y(field="Y", type="quantitative", sort="ascending"),
@@ -132,15 +211,15 @@ def _():
 
 @app.cell
 def _(cluster):
-    two_means = cluster.MiniBatchKMeans (
-        n_clusters=2,   
+    two_means = cluster.MiniBatchKMeans(
+        n_clusters=2,
     )
     dbscan = cluster.DBSCAN(eps=0.1)
 
     clustering_algorithms = (
-            ("MiniBatch\nKMeans", two_means),
-            ("DBSCAN", dbscan),
-        )
+        ("MiniBatch\nKMeans", two_means),
+        ("DBSCAN", dbscan),
+    )
     return (clustering_algorithms,)
 
 
@@ -236,7 +315,9 @@ def _(
         connectivity = 0.5 * (connectivity + connectivity.T)
         # Create a figure with subplots for each clustering algorithm
         fig, axes = plt.subplots(
-            1, len(clustering_algorithms), figsize=(8 * len(clustering_algorithms), 4)
+            1,
+            len(clustering_algorithms),
+            figsize=(8 * len(clustering_algorithms), 4),
         )
         if len(clustering_algorithms) == 1:
             axes = [axes]
