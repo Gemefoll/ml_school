@@ -337,7 +337,7 @@ def _(mo):
 def _(
     cat_cols,
     data_1,
-    np,
+    pd,
     target_1,
     torch,
     train_test_split,
@@ -345,21 +345,32 @@ def _(
     y_test1,
     y_train1,
 ):
-    cnt_data = data_1.copy()
-    for col in cat_cols:
-        means = target_1.groupby(cnt_data[col]).mean()
+    def counter_naive(df, y, cat_cols):
+        out = df.copy()
+        y = pd.Series(y, index=df.index)
+        global_mean = y.mean()
 
-        cnt_data[col] = cnt_data[col].map(means)
+        for col in cat_cols:
+            means = y.groupby(out[col]).mean()
+            out[col] = out[col].map(means).fillna(global_mean)
 
-    global_mean = target_1.mean()
+        return out
 
-    X_train2, X_test2, y_train2, y_test2 = map(lambda x: torch.from_numpy(x) ,train_test_split(
-        cnt_data.to_numpy().astype(np.float32), target_1, test_size=0.5
-    ))
+    cnt_data = counter_naive(data_1, target_1, cat_cols)
+
+    X_train2, X_test2, y_train2, y_test2 = train_test_split(
+        cnt_data, target_1, test_size=0.5, random_state=42, stratify=target_1
+    )
 
     X_t2norm = (X_train2 - X_train2.mean()) / X_train2.std()
     Xt_t2norm = (X_test2 - X_train2.mean()) / X_train2.std()
-    work(X_t2norm, Xt_t2norm, y_train1, y_test1, 0.01)
+    work(
+        torch.from_numpy(X_t2norm.to_numpy()).type(torch.float32),
+        torch.from_numpy(Xt_t2norm.to_numpy()).type(torch.float32),
+        y_train1,
+        y_test1,
+        0.1,
+    )
 
 
 @app.cell(hide_code=True)
