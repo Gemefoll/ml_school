@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.0"
 app = marimo.App(width="full", auto_download=["ipynb"])
 
 with app.setup:
@@ -38,7 +38,6 @@ def _():
     mo.md(r"""
     # Сокращение размерности
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -48,7 +47,6 @@ def _():
     * Обучите два классификатора (svm и логистическую регрессию на датасете данном ниже) в датасете размерность из 30 признаков
     * Попребирайте различное количество итоговых размерностей и постройте графики качества от количества размерностей. Выведите обе модели на одном графике в каждой задаче
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -56,18 +54,15 @@ def _():
     mo.md(r"""
     # Lasso regularization (2pts)
     """)
-    return
 
 
 @app.cell
-def _():
+def _(model):
     def _():
         lsvc = LogisticRegression(max_iter=1000).fit(X, y)
-        model = feature_selection.SelectFromModel(lsvc, prefit=True)
         X_new = model.transform(X)
         return loss1(X_new, y), loss2(X_new, y)
     _()
-    return
 
 
 @app.cell(hide_code=True)
@@ -75,7 +70,6 @@ def _():
     mo.md(r"""
     # Forward selection (2pts)
     """)
-    return
 
 
 @app.cell
@@ -94,7 +88,6 @@ def _():
         axis1.plot(rg, a1)
         return axis2.plot(rg, a2)
     _()
-    return
 
 
 @app.cell(hide_code=True)
@@ -102,7 +95,6 @@ def _():
     mo.md(r"""
     # Backward elimination (2pts)
     """)
-    return
 
 
 @app.cell
@@ -121,7 +113,6 @@ def _():
         axis1.plot(rg, a1)
         return axis2.plot(rg, a2)
     _()
-    return
 
 
 @app.cell(hide_code=True)
@@ -129,7 +120,6 @@ def _():
     mo.md(r"""
     # PCA (2 pts)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -137,7 +127,6 @@ def _():
     mo.md(r"""
     ### EM алгоритм
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -145,7 +134,6 @@ def _():
     mo.md(r"""
     Оставлю это тут просто чтобы пугать людей
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -160,7 +148,6 @@ def _():
     **M-step**
     $$ \theta^{(n+1)} = \max\limits_{\theta} \mathcal{L}(q^{(n+1)},\theta) $$
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -168,7 +155,6 @@ def _():
     mo.md(r"""
     Обучите два классификатора (svm и огистическую регрессию на датасете данном ниже) в датасете размерность из 30 признаков. Попребирайте различное количество итоговых размерностей (до которых будет сокращать PCA) и постройте графики для обоих классификаторов. Сделайте выводы.
     """)
-    return
 
 
 @app.cell
@@ -183,7 +169,6 @@ def _():
     figure, (axis1, axis2) = plt.subplots(1, 2, figsize=(13, 5))
     axis1.plot(range(1, 31), a1)
     axis2.plot(range(1, 31), a2)
-    return
 
 
 @app.cell(hide_code=True)
@@ -191,7 +176,6 @@ def _():
     mo.md(r"""
     #  Выводы (2pts)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -199,7 +183,6 @@ def _():
     mo.md(r"""
     Forward и PCA работают быстрее, результаты примерно одинаковые
     """)
-    return
 
 
 if __name__ == "__main__":

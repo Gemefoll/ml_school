@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.26.0"
 app = marimo.App(width="full")
 
 
@@ -19,7 +19,6 @@ def _(mo):
     mo.md(r"""
     # Логичтическая регрессия, метод опорных векторов, one-hot кодирование
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -29,7 +28,6 @@ def _(mo):
 
     В этом задании вы изучите методы работы с категориальными переменными
     """)
-    return
 
 
 @app.cell
@@ -52,7 +50,6 @@ def _(mo):
 
     **(2 балла)**
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -60,14 +57,13 @@ def _(mo):
     mo.md(r"""
     Загрузим данные с конкурса [Kaggle Porto Seguro’s Safe Driver Prediction](https://www.kaggle.com/c/porto-seguro-safe-driver-prediction) (вам нужна только обучающая выборка). Задача состоит в определении водителей, которые в ближайший год воспользуются своей автомобильной страховкой (бинарная классификация). Но для нас важна будет не сама задача, а только её данные. При этом под нужды задания мы немного модифицируем датасет.
     """)
-    return
 
 
 @app.cell
 def _(pd):
-    data = pd.read_csv('src/task_classification/train.csv', index_col=0)
+    data = pd.read_csv("src/task_classification/data/train.csv", index_col=0)
     target = data.target.values
-    data = data.drop('target', axis=1)
+    data = data.drop("target", axis=1)
     return data, target
 
 
@@ -76,18 +72,23 @@ def _(mo):
     mo.md(r"""
     Пересемплируем выборку так, чтобы положительных и отрицательных объектов в выборке было одинаковое число. Разделим на обучающую и тестовую выборки.
     """)
-    return
 
 
 @app.cell
 def _(data, np, pd, target, train_test_split):
     np.random.seed(910)
-    mask_plus = np.random.choice(np.where(target == 1)[0], 100000, replace=True)
-    mask_zero = np.random.choice(np.where(target == 0)[0], 100000, replace=True)
+    mask_plus = np.random.choice(
+        np.where(target == 1)[0], 100000, replace=True
+    )
+    mask_zero = np.random.choice(
+        np.where(target == 0)[0], 100000, replace=True
+    )
     data_1 = pd.concat((data.iloc[mask_plus], data.iloc[mask_zero]))
     target_1 = np.hstack((target[mask_plus], target[mask_zero]))
-    X_train, X_test, y_train, y_test = train_test_split(data_1, target_1, test_size=0.5)
-    return X_test, X_train, y_test, y_train
+    X_train, X_test, y_train, y_test = train_test_split(
+        data_1, target_1, test_size=0.5
+    )
+    return X_test, X_train, data_1, target_1, y_test, y_train
 
 
 @app.cell(hide_code=True)
@@ -95,7 +96,6 @@ def _(mo):
     mo.md(r"""
     Не забудьте отнормировать признаки (можно воспользоваться StandardScaler или сделать это вручную). Пока не будем обращать внимание на то, что некоторые признаки категориальные (этим мы займёмся позже).
     """)
-    return
 
 
 @app.cell
@@ -110,70 +110,59 @@ def _(mo):
     mo.md(r"""
     Обучите логистическую регрессию с удобными для вас параметрами, примените регуляризацию, найдтие оптимум. Сделайте предсказание на тестовой части выборки. Замерьте качество.
     """)
-    return
 
 
 @app.cell
-def _(X_tnorm, Xt_tnorm, torch, y_test, y_train):
-    model = torch.nn.Linear(len(X_tnorm.columns), 2)
-    lossf = torch.nn.CrossEntropyLoss()
-    opt = torch.optim.SGD([model.weight], lr=0.1, weight_decay=0)
-    num_eph = 1000
-    test_frq = 10
+def _(mo, plt, torch):
+    def work(X_ten, Xt_ten, y_ten, yt_ten, lr=0.1):
+        model = torch.nn.Linear(X_ten.shape[1], 2)
+        lossf = torch.nn.CrossEntropyLoss()
+        opt = torch.optim.SGD([model.weight], lr=lr, weight_decay=0)
+        num_eph = 1000
+        test_frq = 10
+        fig, ax = plt.subplots()
+        (line_train,) = ax.plot([], [], label="train loss")
+        (line_test,) = ax.plot([], [], label="test loss")
+        ax.set_xlabel("Step")
+        ax.set_ylabel("Loss")
+        ax.set_title("Training Loss")
+        ax.legend()
+        fig.canvas.draw()
+
+        losses_train = []
+        losses_test = []
+
+        for i in range(num_eph):
+            model.weight.grad = None
+            res = model(X_ten)
+            loss = lossf(res, y_ten)
+            loss.backward()
+            opt.step()
+            losses_train.append(loss.item())
+            if i % test_frq == 0:
+                with torch.inference_mode():
+                    res = model(Xt_ten)
+                    loss = lossf(res, yt_ten)
+                losses_test.append(loss.item())
+                line_train.set_data(range(len(losses_train)), losses_train)
+                line_test.set_data(range(0, len(losses_test) * test_frq, test_frq), losses_test)
+                ax.relim()
+                ax.autoscale_view()
+                fig.canvas.draw()
+                fig.canvas.flush_events()
+                mo.output.replace(fig)
+
+    return (work,)
+
+
+@app.cell
+def _(X_tnorm, Xt_tnorm, torch, work, y_test, y_train):
     X_ten = torch.from_numpy(X_tnorm.to_numpy()).type(torch.float)
     y_ten = torch.from_numpy(y_train)
     Xt_ten = torch.from_numpy(Xt_tnorm.to_numpy()).type(torch.float)
     yt_ten = torch.from_numpy(y_test)
-    return X_ten, Xt_ten, lossf, model, num_eph, opt, test_frq, y_ten, yt_ten
-
-
-@app.cell
-def _(
-    X_ten,
-    Xt_ten,
-    lossf,
-    mo,
-    model,
-    num_eph,
-    opt,
-    plt,
-    test_frq,
-    torch,
-    y_ten,
-    yt_ten,
-):
-    fig, ax = plt.subplots()
-    (line_train,) = ax.plot([], [], label="train loss")
-    (line_test,) = ax.plot([], [], label="test loss")
-    ax.set_xlabel("Step")
-    ax.set_ylabel("Loss")
-    ax.set_title("Training Loss")
-    ax.legend()
-    fig.canvas.draw()
-
-    losses_train = []
-    losses_test = []
-
-    for i in range(num_eph):
-        model.weight.grad = None
-        res = model(X_ten)
-        loss = lossf(res, y_ten)
-        loss.backward()
-        opt.step()
-        losses_train.append(loss.item())
-        if i % test_frq == 0:
-            with torch.inference_mode():
-                res = model(Xt_ten)
-                loss = lossf(res, yt_ten)
-            losses_test.append(loss.item())
-            line_train.set_data(range(len(losses_train)), losses_train)
-            line_test.set_data(range(0, len(losses_test) * test_frq, test_frq), losses_test)
-            ax.relim()
-            ax.autoscale_view()
-            fig.canvas.draw()
-            fig.canvas.flush_events()
-            mo.output.replace(fig)
-    return
+    work(X_ten, Xt_ten, y_ten, yt_ten)
+    return X_ten, Xt_ten, y_ten, yt_ten
 
 
 @app.cell(hide_code=True)
@@ -181,7 +170,6 @@ def _(mo):
     mo.md(r"""
     __Выводы__ в свободной форме:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -193,11 +181,10 @@ def _(mo):
 
     Проверьте на практике, как влияет регуляризатор на процесс обучения (убывание функции потерь на обучающей и отложенной выборках). Чтобы считать функцию потерь на отложенной выборке после каждой итерации, запускайте процесс обучения логистической регрессии с параметром $max\_iter=1$ и $w^{(0)}$, полученным на предыдущей итерации. Постройте два графика: на одном из них логистическая регрессия с коэффициентом регуляризации, равным 0, а на другом с некоторым разумным значением. На каждом графике одновременно должна быть и функция потерь для обучающей, и для тестовой выборки. Не забудьте сделать одинаковыми оси обоих графиков. Какие выводы вы можете сделать?
     """)
-    return
 
 
 @app.cell
-def _(X_ten, X_tnorm, Xt_ten, lossf, mo, plt, torch, y_ten, yt_ten):
+def _(X_ten, X_tnorm, Xt_ten, mo, plt, torch, y_ten, yt_ten):
     def _():
         fig, ax = plt.subplots()
         (line_train0,) = ax.plot([], [], label="train loss with 0")
@@ -214,6 +201,7 @@ def _(X_ten, X_tnorm, Xt_ten, lossf, mo, plt, torch, y_ten, yt_ten):
         opt0 = torch.optim.SGD([model0.weight], lr=0.1, weight_decay=0)
         model1 = torch.nn.Linear(len(X_tnorm.columns), 2)
         opt1 = torch.optim.SGD([model1.weight], lr=0.1, weight_decay=0.1)
+        lossf = torch.nn.CrossEntropyLoss()
         num_eph = 1000
         test_frq = 10
 
@@ -263,7 +251,6 @@ def _(X_ten, X_tnorm, Xt_ten, lossf, mo, plt, torch, y_ten, yt_ten):
                 mo.output.replace(fig)
 
     _()
-    return
 
 
 @app.cell(hide_code=True)
@@ -271,7 +258,6 @@ def _(mo):
     mo.md(r"""
     __Выводы:__
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -279,7 +265,6 @@ def _(mo):
     mo.md(r"""
     ## Часть 2. Работа с категориальными переменными
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -298,14 +283,40 @@ def _(mo):
 
     __(3 балла)__
     """)
-    return
 
 
 @app.cell
-def _():
-    # Your code here
-    # ...
-    return
+def _(data_1):
+    data_1
+
+
+@app.cell
+def _(data):
+    cat_cols = list(filter(lambda x: "_cat" in x, data.columns.tolist()))
+    return (cat_cols,)
+
+
+@app.cell
+def _(cat_cols, data_1, pd):
+    one_hot_data = pd.get_dummies(
+        data_1,
+        columns = cat_cols,
+        dtype=int
+    )
+    one_hot_data
+    return (one_hot_data,)
+
+
+@app.cell
+def _(np, one_hot_data, target_1, torch, train_test_split, work):
+    X_train1, X_test1, y_train1, y_test1 = map(lambda x: torch.from_numpy(x) ,train_test_split(
+        one_hot_data.to_numpy().astype(np.float32), target_1, test_size=0.5
+    ))
+
+    X_t1norm = (X_train1 - X_train1.mean()) / X_train1.std()
+    Xt_t1norm = (X_test1 - X_train1.mean()) / X_train1.std()
+    work(X_t1norm, Xt_t1norm, y_train1, y_test1, 0.01)
+    return y_test1, y_train1
 
 
 @app.cell(hide_code=True)
@@ -320,14 +331,35 @@ def _(mo):
 
     __(2 балла)__
     """)
-    return
 
 
 @app.cell
-def _():
-    # Your code here
-    # ...
-    return
+def _(
+    cat_cols,
+    data_1,
+    np,
+    target_1,
+    torch,
+    train_test_split,
+    work,
+    y_test1,
+    y_train1,
+):
+    cnt_data = data_1.copy()
+    for col in cat_cols:
+        means = target_1.groupby(cnt_data[col]).mean()
+
+        cnt_data[col] = cnt_data[col].map(means)
+
+    global_mean = target_1.mean()
+
+    X_train2, X_test2, y_train2, y_test2 = map(lambda x: torch.from_numpy(x) ,train_test_split(
+        cnt_data.to_numpy().astype(np.float32), target_1, test_size=0.5
+    ))
+
+    X_t2norm = (X_train2 - X_train2.mean()) / X_train2.std()
+    Xt_t2norm = (X_test2 - X_train2.mean()) / X_train2.std()
+    work(X_t2norm, Xt_t2norm, y_train1, y_test1, 0.01)
 
 
 @app.cell(hide_code=True)
@@ -335,7 +367,6 @@ def _(mo):
     mo.md(r"""
     __Вывод:__
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -350,7 +381,6 @@ def _(mo):
 
     __(3 балла)__
     """)
-    return
 
 
 @app.cell
@@ -365,7 +395,6 @@ def _(mo):
     mo.md(r"""
     __Вывод:__
     """)
-    return
 
 
 if __name__ == "__main__":
