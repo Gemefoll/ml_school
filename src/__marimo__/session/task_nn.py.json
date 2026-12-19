@@ -1,0 +1,261 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.0",
+    "script_metadata_hash": "2555726f0f2e96b5495e4bc0a674118b"
+  },
+  "cells": [
+    {
+      "id": "setup",
+      "code_hash": "8e82fed39106446b3fd3d0468dcf6712",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Hbol",
+      "code_hash": "99d95fa8e7cc34d90a7ad71be2e1223b",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "6b9723fc180db11ec631c1e87dbcbd09",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "52dfb5684a65f855fcffa326de7ecab0",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "cbe2ae1573089bd70e3346ce70fb2b05",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "eb4d3588a4e1125b6423d0635dcc55a3",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "4b50a3d21141eea18eea358599de4407",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "f64bc72d449f6555020d706c4ce00de4",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "9597773f61fe5135365e30b69dd56fa4",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "be2ff28bb53516296fd906f90365fd1f",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "58b54a83afa2fe86c1ff7dac078a1b9c",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "278b60725a74cc15f6918f7222b0e583",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "ae8f6bd2ba2506ac96caaa56c30b2eb9",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "NameError",
+          "evalue": "name 'x_3' is not defined",
+          "traceback": [
+            "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_10675/__marimo__cell_Hstk_.py\"</span>, line <span class=\"m\">4</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">x_4</span> <span class=\"o\">=</span> <span class=\"n\">torch</span><span class=\"o\">.</span><span class=\"n\">from_numpy</span><span class=\"p\">(</span><span class=\"n\">x_3</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">type</span><span class=\"p\">(</span><span class=\"n\">torch</span><span class=\"o\">.</span><span class=\"n\">float</span><span class=\"p\">)</span>\n<span class=\"w\">                           </span><span class=\"pm\">^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'x_3' is not defined</span>\n</pre></div>\n</span>"
+          ],
+          "code": "# model tensors\nw_1 = torch.zeros(1, requires_grad=True)\nb = torch.zeros(1, requires_grad=True)\nx_4 = torch.from_numpy(x_3).type(torch.float)\n# data tensors\ny_2 = torch.from_numpy(y_1).type(torch.float)\nfor vv in [w_1, b, x_4, y_2]:\n# \u0432\u0441\u0435 \u0442\u0435\u043d\u0437\u043e\u0440\u044b \u044f\u0432\u043b\u044f\u044e\u0442\u0441\u044f leaf-tensors\n# x \u0438 y \u043d\u0435 \u0442\u0440\u0435\u0431\u0443\u044e\u0442 \u0432\u044b\u0447\u0438\u0441\u043b\u0435\u043d\u0438\u044f \u0433\u0440\u0430\u0434\u0438\u0435\u043d\u0442\u043e\u0432\n    print(vv.is_leaf, vv.requires_grad)"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_10675/__marimo__cell_Hstk_.py\"</span>, line <span class=\"m\">4</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">x_4</span> <span class=\"o\">=</span> <span class=\"n\">torch</span><span class=\"o\">.</span><span class=\"n\">from_numpy</span><span class=\"p\">(</span><span class=\"n\">x_3</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">type</span><span class=\"p\">(</span><span class=\"n\">torch</span><span class=\"o\">.</span><span class=\"n\">float</span><span class=\"p\">)</span>\n<span class=\"w\">                           </span><span class=\"pm\">^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'x_3' is not defined</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback",
+          "code": "# model tensors\nw_1 = torch.zeros(1, requires_grad=True)\nb = torch.zeros(1, requires_grad=True)\nx_4 = torch.from_numpy(x_3).type(torch.float)\n# data tensors\ny_2 = torch.from_numpy(y_1).type(torch.float)\nfor vv in [w_1, b, x_4, y_2]:\n# \u0432\u0441\u0435 \u0442\u0435\u043d\u0437\u043e\u0440\u044b \u044f\u0432\u043b\u044f\u044e\u0442\u0441\u044f leaf-tensors\n# x \u0438 y \u043d\u0435 \u0442\u0440\u0435\u0431\u0443\u044e\u0442 \u0432\u044b\u0447\u0438\u0441\u043b\u0435\u043d\u0438\u044f \u0433\u0440\u0430\u0434\u0438\u0435\u043d\u0442\u043e\u0432\n    print(vv.is_leaf, vv.requires_grad)"
+        }
+      ]
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "f0ffa6c68e6d73dcbb400debabd689dd",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "33ca3f49877d64807480f271ebb94432",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "syntax",
+          "evalue": "line 7\n    pred = \n           ^\nSyntaxError: invalid syntax\n",
+          "traceback": [],
+          "code": "from IPython.display import clear_output\n\nfor i in range(1000):\n\n    #\u0437\u0430\u043f\u0438\u0448\u0438\u0442\u0435 \u0444\u043e\u0440\u043c\u0443\u043b\u0443 \u043b\u0438\u043d\u0435\u0439\u043d\u043e\u0439 \u0440\u0435\u0433\u0440\u0435\u0441\u0441\u0438\u0438 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e w, x, b\n\n    pred = \n    \n    #\u043f\u043e\u0441\u0447\u0438\u0442\u0430\u0439\u0442\u0435 MSE \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e torch.mean, y \u0438 \u043f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0439 \u0432 \u043a\u043e\u0442\u043e\u0440\u0443\u044e \u0432\u044b \u0437\u0430\u043f\u0438\u0441\u0430\u043b\u0438 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u0441\u0442\u0440\u043e\u043a\u043e\u0439 \u0432\u044b\u0448\u0435\n    loss = \n\n    # backprop\n    loss.backward()\n\n    # \u0432\u043e\u0442 \u0442\u0430\u043a \u0440\u0443\u043a\u0430\u043c\u0438 \u043c\u043e\u0436\u043d\u043e \u043f\u0440\u0438\u043c\u0435\u043d\u044f\u0442\u044c \u0433\u0440\u0430\u0434\u0438\u0435\u043d\u0442\u044b\n    w.data -= 0.05 * w.grad.data\n    b.data -= 0.05 * b.grad.data\n\n    # \u043e\u0431\u043d\u0443\u043b\u044f\u0435\u043c \u0433\u0440\u0430\u0434\u0438\u0435\u043d\u0442\u044b \u0440\u0443\u043a\u0430\u043c\u0438\n    w.grad.data.zero_()\n    b.grad.data.zero_()\n\n    # \u0441\u0442\u0440\u043e\u0438\u043c \u0433\u0440\u0430\u0444\u0438\u043a\u0438\n    if (i+1)%5==0:\n        clear_output(True)\n        plt.scatter(x.data.numpy(), y.data.numpy())\n        plt.scatter(x.data.numpy(), y_pred.data.numpy(), color='orange', linewidth=5)\n        plt.show()\n\n        print(\"loss = \", loss.data.numpy())\n        if loss.data.numpy() < 0.5:\n            print(\"Done!\")\n            break"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "12a946b667be9feeefaba2438338ee2a",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "3ba6d14a151b46e4ef587809eefcabd3",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "NameError",
+          "evalue": "name 'load_boston' is not defined",
+          "traceback": [
+            "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_10675/__marimo__cell_ROlb_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">x_5</span><span class=\"p\">,</span> <span class=\"n\">y_3</span> <span class=\"o\">=</span> <span class=\"n\">load_boston</span><span class=\"p\">(</span><span class=\"n\">return_X_y</span><span class=\"o\">=</span><span class=\"kc\">True</span><span class=\"p\">)</span>\n<span class=\"w\">               </span><span class=\"pm\">^^^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'load_boston' is not defined</span>\n</pre></div>\n</span>"
+          ],
+          "code": "# get data\nx_5, y_3 = load_boston(return_X_y=True)\nx_5 = x_5[:, -1] / x_5[:, -1].std()\ny_3 = y_3 / y_3.std()\nx_5 = torch.from_numpy(x_5).type(torch.float)\n# data tensors\ny_3 = torch.from_numpy(y_3).type(torch.float)\nw_2 = torch.zeros(1, requires_grad=True)\nb_1 = torch.zeros(1, requires_grad=True)\n# model tensors\nopt = torch.optim.RMSprop([w_2, b_1], lr=0.1)\nfor i in range(100):\n    if (i + 1) % 5 == 0:\n# define optimizer\n        clear_output(True)\n        plt.axhline(0, color='gray')\n        plt.axvline(0, color='gray')\n        plt.scatter(x_5.numpy(), y_3.numpy())  # \u043f\u043e\u0441\u0447\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0448\u0438\u0431\u043a\u0443\n        plt.plot(x_5.numpy(), y_pred.data.numpy(), color='orange')\n        plt.show()  # backprop and gradient descent \u043d\u043e \u0442\u0435\u043f\u0435\u0440\u044c \u043d\u0435 \u0440\u0443\u043a\u0430\u043c\u0438 \u0430 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u0430 \u0438 \u0444\u0443\u043d\u043a\u0446\u0438 \u043e\u043f\u0438\u0441\u0430\u043d\u043d\u044b\u0445 \u0432\u044b\u0448\u0435\n        print('loss = ', loss.item())\n        if loss.item() < 0.5:\n            print('Done!')  #the rest of code is just bells and whistles\n            break  #draw linear regression prediction vs data"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_10675/__marimo__cell_ROlb_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">x_5</span><span class=\"p\">,</span> <span class=\"n\">y_3</span> <span class=\"o\">=</span> <span class=\"n\">load_boston</span><span class=\"p\">(</span><span class=\"n\">return_X_y</span><span class=\"o\">=</span><span class=\"kc\">True</span><span class=\"p\">)</span>\n<span class=\"w\">               </span><span class=\"pm\">^^^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'load_boston' is not defined</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback",
+          "code": "# get data\nx_5, y_3 = load_boston(return_X_y=True)\nx_5 = x_5[:, -1] / x_5[:, -1].std()\ny_3 = y_3 / y_3.std()\nx_5 = torch.from_numpy(x_5).type(torch.float)\n# data tensors\ny_3 = torch.from_numpy(y_3).type(torch.float)\nw_2 = torch.zeros(1, requires_grad=True)\nb_1 = torch.zeros(1, requires_grad=True)\n# model tensors\nopt = torch.optim.RMSprop([w_2, b_1], lr=0.1)\nfor i in range(100):\n    if (i + 1) % 5 == 0:\n# define optimizer\n        clear_output(True)\n        plt.axhline(0, color='gray')\n        plt.axvline(0, color='gray')\n        plt.scatter(x_5.numpy(), y_3.numpy())  # \u043f\u043e\u0441\u0447\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0448\u0438\u0431\u043a\u0443\n        plt.plot(x_5.numpy(), y_pred.data.numpy(), color='orange')\n        plt.show()  # backprop and gradient descent \u043d\u043e \u0442\u0435\u043f\u0435\u0440\u044c \u043d\u0435 \u0440\u0443\u043a\u0430\u043c\u0438 \u0430 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u043e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0442\u043e\u0440\u0430 \u0438 \u0444\u0443\u043d\u043a\u0446\u0438 \u043e\u043f\u0438\u0441\u0430\u043d\u043d\u044b\u0445 \u0432\u044b\u0448\u0435\n        print('loss = ', loss.item())\n        if loss.item() < 0.5:\n            print('Done!')  #the rest of code is just bells and whistles\n            break  #draw linear regression prediction vs data"
+        }
+      ]
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "03e513e11a9dbb7c7bd71de45e953cbf",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "7b3e73d273d35feb2672e99e9b4ace70",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "d63cbfe4cf8ee59ca26692d4eec61a02",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "3206dc3c085e8ad7e08a460a99949fdf",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "a8adb8f5cfd6eb76dc42c34286b9668e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "891a4a03f078f4a33bfc6b0dccce8037",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "8a6a4b5bbe05cfa1ac0d52ae3902c115",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "aa3d2c14646a984145cd9d24cbc1c8f2",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "69e74af14947d1059ab00b081b11b5a5",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "e09d58f4ecea929456b15dc54cd94329",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "a2ea223dff487cf3e4dfcd2f00e278dc",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": [],
+          "code": "def train(model, optimizer, batchsize=32):\n    loss_log = []\n    model.train()\n    for x_batch, y_batch in iterate_minibatches(X_train, y_train, batchsize=batchsize, shuffle=True):\n        # data preparation\n        data = torch.from_numpy(x_batch.astype(np.float32))\n        target = torch.from_numpy(y_batch.astype(np.int64))\n\n        optimizer.zero_grad()\n        output = model(data)\n        loss = F.nll_loss(output, target)\n\n        # compute gradients\n        # make a step\n\n        loss = loss.item()\n        loss_log.append(loss)\n    return loss_log\n\n\ndef test(model):\n    loss_log = []\n    model.eval()\n    for x_batch, y_batch in iterate_minibatches(X_val, y_val, batchsize=batchsize, shuffle=True):\n        # data preparation\n        data = torch.from_numpy(x_batch.astype(np.float32))\n        target = torch.from_numpy(y_batch.astype(np.int64))\n\n        output = model(data)\n        loss = F.nll_loss(output, target)\n        loss = loss.item()\n        loss_log.append(loss)\n    return loss_log"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "57d7471c290237279519455a72c31139",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "6c16a4218e5ffc380c171d1dd67019d3",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": [],
+          "code": "train_log = []\nval_log = []\nmodel_1 = Net()\nopt_1 = torch.optim.RMSprop(model_1.parameters(), lr=0.001)\nbatchsize = 32\nfor epoch in range(10):\n    train_loss = train(model_1, opt_1, batchsize=batchsize)\n    train_log.extend(train_loss)\n    val_loss = np.mean(test(model_1))\n    val_log.append(val_loss)\n    plot_history(train_log, val_log)"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "6699f158b9f34bafe0da265866701ce7",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "dd117c77d0e05db1f40d26c10df0c159",
+      "outputs": [],
+      "console": []
+    }
+  ]
+}
